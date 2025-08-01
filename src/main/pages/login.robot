@@ -6,18 +6,19 @@ Documentation
 Resource         ../support/base.robot
 
 *** Variables ***
-${LoginVariable}            Login variable
+${LoginVariable}            xpath=//input[@id="login"]  # ajuste esse seletor conforme necessário
 ${ErrorMessage}             Algo deu errado. Vou te ajudar...
+
 *** Keywords ***
 Given im on the home page
     Capture Screenshot
 
 When entering an invalid zip code
-    [Arguments]        ${FakeCep}    ${FakeNumber}
+    [Arguments]    ${FakeCep}    ${FakeNumber}
     Validate and Fill Text    ${LoginVariable}    ${FakeCep}
     Validate and Fill Text    ${LoginVariable}    ${FakeNumber}
-    Validate and Click    ${LoginVariable}
+    Validate and Click        ${LoginVariable}
 
 Then I validate the error screen
     Validate Text on Screen    ${LoginVariable}    ${ErrorMessage}
-    Wait For Elements State    ${LoginVariable}
+    Validate Element           ${LoginVariable}
